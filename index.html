@@ -6,73 +6,87 @@
   .art { position: relative; width: 100%; max-width: 480px; margin: auto; aspect-ratio: 1080 / 2340; background-size: 100% 100%; }
   #helloScreen { background-image: url("hello.jpg"); }
   #levelScreen { background-image: url("level.jpg"); }
-  .art button { position: absolute; border: 0; padding: 0; cursor: pointer; }
-  .tap { inset: 0; width: 100%; background: transparent; color: #ecdcf5; font-size: 30px; }
-  .tap span { position: absolute; top: 52%; left: 0; right: 0; }
-  .art .pill { top: 38.6%; width: 23.2%; height: 3%; border: 1px solid #aa7db9; border-radius: 40px; background: #ecdcf5; color: #4a255a; font-size: 14px; }
-  .o { left: 25.2%; }
-  .a { left: 51.6%; }
+  #oScreen, #aScreen { background-image: url("3.jpg"); }
+  #oSubjects, #aSubjects { background-image: url("4.jpg"); }
+  #lengthScreen { background-image: url("5.jpg"); }
+  .pill { border: 1px solid #aa7db9; border-radius: 40px; padding: 0; background: #ecdcf5; color: #4a255a; font-size: 14px; }
+  .pill:disabled { opacity: 0.55; }
+  .art .o, .art .a, .art .next, .art .back { position: absolute; width: 23.2%; height: 3%; }
+  .o { top: 38.6%; left: 25.2%; }
+  .a { top: 38.6%; left: 51.6%; }
+  .next { top: 53%; left: 38.4%; }
+  .back { top: 75.5%; left: 15%; }
+  .art .next, .art .back { font-size: 18px; }
+  .pills { position: absolute; top: 39%; left: 12%; right: 12%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+  .pills .pill { width: 46%; height: 28px; }
+  .list .pill { width: 75%; }
 </style>
 
-<div id="helloScreen" class="art" aria-label="hello! welcome">
-  <button class="tap" data-go="levelScreen" aria-label="Next"><span>→</span></button>
+<div id="helloScreen" class="art">
+  <button class="pill next" data-go="levelScreen" aria-label="Next">→</button>
 </div>
 
-<div id="levelScreen" class="art" aria-label="Choose your level" hidden>
+<div id="levelScreen" class="art" hidden>
   <button class="pill o" data-go="oScreen">O Levels</button>
   <button class="pill a" data-go="aScreen">A Levels</button>
+  <button class="pill back" data-go="helloScreen" aria-label="Back">←</button>
 </div>
 
-<div id="oScreen" hidden>
-  <h1>Choose your board</h1>
-  <button data-go="oSubjects">GCSE</button>
-  <button data-go="oSubjects">IGCSE</button>
-  <button disabled>Oxford (coming soon)</button>
-  <button disabled>Pearson Edexcel (coming soon)</button>
-  <p><button data-go="levelScreen">← Back</button></p>
+<div id="oScreen" class="art" hidden>
+  <span class="pills list">
+    <button class="pill" data-go="oSubjects">GCSE</button>
+    <button class="pill" data-go="oSubjects">IGCSE</button>
+    <button class="pill" disabled>Oxford (soon)</button>
+    <button class="pill" disabled>Pearson Edexcel (soon)</button>
+  </span>
+  <button class="pill back" data-go="levelScreen" aria-label="Back">←</button>
 </div>
 
-<div id="aScreen" hidden>
-  <h1>Choose your board</h1>
-  <button data-go="aSubjects">CAIE</button>
-  <button disabled>IBDP (coming soon)</button>
-  <button disabled>Pearson Edexcel (coming soon)</button>
-  <button disabled>American Board (coming soon)</button>
-  <button disabled>Oxford (coming soon)</button>
-  <p><button data-go="levelScreen">← Back</button></p>
+<div id="aScreen" class="art" hidden>
+  <span class="pills list">
+    <button class="pill" data-go="aSubjects">CAIE</button>
+    <button class="pill" disabled>IBDP (soon)</button>
+    <button class="pill" disabled>Pearson Edexcel (soon)</button>
+    <button class="pill" disabled>American Board (soon)</button>
+    <button class="pill" disabled>Oxford (soon)</button>
+  </span>
+  <button class="pill back" data-go="levelScreen" aria-label="Back">←</button>
 </div>
 
-<div id="oSubjects" hidden>
-  <h1>Choose your subject</h1>
-  <button data-go="lengthScreen">Biology</button>
-  <button data-go="lengthScreen">Chemistry</button>
-  <button data-go="lengthScreen">Physics</button>
-  <button data-go="lengthScreen">Pakistan Studies</button>
-  <button data-go="lengthScreen">Islamiat</button>
-  <button data-go="lengthScreen">Computer</button>
-  <button data-go="lengthScreen">English</button>
-  <button data-go="lengthScreen">Urdu</button>
-  <button data-go="lengthScreen">Maths</button>
-  <button data-go="lengthScreen">Advanced Maths</button>
-  <p><button data-go="oScreen">← Back</button></p>
+<div id="oSubjects" class="art" hidden>
+  <span class="pills">
+    <button class="pill" data-go="lengthScreen">Biology</button>
+    <button class="pill" data-go="lengthScreen">Chemistry</button>
+    <button class="pill" data-go="lengthScreen">Physics</button>
+    <button class="pill" data-go="lengthScreen">Pakistan Studies</button>
+    <button class="pill" data-go="lengthScreen">Islamiat</button>
+    <button class="pill" data-go="lengthScreen">Computer</button>
+    <button class="pill" data-go="lengthScreen">English</button>
+    <button class="pill" data-go="lengthScreen">Urdu</button>
+    <button class="pill" data-go="lengthScreen">Maths</button>
+    <button class="pill" data-go="lengthScreen">Advanced Maths</button>
+  </span>
+  <button class="pill back" data-go="oScreen" aria-label="Back">←</button>
 </div>
 
-<div id="aSubjects" hidden>
-  <h1>Choose your subject</h1>
-  <button data-go="lengthScreen">Accounting</button>
-  <button data-go="lengthScreen">Biology</button>
-  <button data-go="lengthScreen">Business</button>
-  <button data-go="lengthScreen">Chemistry</button>
-  <button data-go="lengthScreen">Maths</button>
-  <button data-go="lengthScreen">Physics</button>
-  <p><button data-go="aScreen">← Back</button></p>
+<div id="aSubjects" class="art" hidden>
+  <span class="pills">
+    <button class="pill" data-go="lengthScreen">Accounting</button>
+    <button class="pill" data-go="lengthScreen">Biology</button>
+    <button class="pill" data-go="lengthScreen">Business</button>
+    <button class="pill" data-go="lengthScreen">Chemistry</button>
+    <button class="pill" data-go="lengthScreen">Maths</button>
+    <button class="pill" data-go="lengthScreen">Physics</button>
+  </span>
+  <button class="pill back" data-go="aScreen" aria-label="Back">←</button>
 </div>
 
-<div id="lengthScreen" hidden>
-  <h1>Choose your notes</h1>
-  <button data-go="syllabusScreen">Long notes</button>
-  <button data-go="syllabusScreen">Short notes</button>
-  <p><button id="lengthBack">← Back</button></p>
+<div id="lengthScreen" class="art" hidden>
+  <span class="pills">
+    <button class="pill" data-go="syllabusScreen">Long notes</button>
+    <button class="pill" data-go="syllabusScreen">Short notes</button>
+  </span>
+  <button class="pill back" id="lengthBack" aria-label="Back">←</button>
 </div>
 
 <div id="syllabusScreen" hidden>
