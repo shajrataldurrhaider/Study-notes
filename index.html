@@ -1,81 +1,10 @@
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div id="levelScreen">
-  <h1>Choose your level</h1>
-  <button data-go="oScreen">O Levels</button>
-  <button data-go="aScreen">A Levels</button>
-</div>
-
-<div id="oScreen" hidden>
-  <h1>Choose your board</h1>
-  <button data-go="oSubjects">GCSE</button>
-  <button data-go="oSubjects">IGCSE</button>
-  <button disabled>Oxford (coming soon)</button>
-  <button disabled>Pearson Edexcel (coming soon)</button>
-  <p><button data-go="levelScreen">← Back</button></p>
-</div>
-
-<div id="aScreen" hidden>
-  <h1>Choose your board</h1>
-  <button data-go="aSubjects">CAIE</button>
-  <button disabled>IBDP (coming soon)</button>
-  <button disabled>Pearson Edexcel (coming soon)</button>
-  <button disabled>American Board (coming soon)</button>
-  <button disabled>Oxford (coming soon)</button>
-  <p><button data-go="levelScreen">← Back</button></p>
-</div>
-
-<div id="oSubjects" hidden>
-  <h1>Choose your subject</h1>
-  <button data-go="lengthScreen">Biology</button>
-  <button data-go="lengthScreen">Chemistry</button>
-  <button data-go="lengthScreen">Physics</button>
-  <button data-go="lengthScreen">Pakistan Studies</button>
-  <button data-go="lengthScreen">Islamiat</button>
-  <button data-go="lengthScreen">Computer</button>
-  <button data-go="lengthScreen">English</button>
-  <button data-go="lengthScreen">Urdu</button>
-  <button data-go="lengthScreen">Maths</button>
-  <button data-go="lengthScreen">Advanced Maths</button>
-  <p><button data-go="oScreen">← Back</button></p>
-</div>
-
-<div id="aSubjects" hidden>
-  <h1>Choose your subject</h1>
-  <button data-go="lengthScreen">Accounting</button>
-  <button data-go="lengthScreen">Biology</button>
-  <button data-go="lengthScreen">Business</button>
-  <button data-go="lengthScreen">Chemistry</button>
-  <button data-go="lengthScreen">Maths</button>
-  <button data-go="lengthScreen">Physics</button>
-  <p><button data-go="aScreen">← Back</button></p>
-</div>
-
 <div id="lengthScreen" hidden>
   <h1>Choose your notes</h1>
   <button data-go="syllabusScreen">Long notes</button>
-<button data-go="syllabusScreen">Short notes</button>
+  <button data-go="syllabusScreen">Short notes</button>
   <p><button id="lengthBack">← Back</button></p>
 </div>
 
-<script>
-const lengthBack = document.querySelector("#lengthBack");
-
-document.querySelectorAll("button").forEach(function (button) {
-  button.addEventListener("click", function () {
-    const target = button.dataset.go;
-    if (!target) {
-      return;
-    }
-    if (target === "lengthScreen") {
-      lengthBack.dataset.go = button.closest("div").id;
-    }
-    document.querySelectorAll("div").forEach(function (screen) {
-      screen.hidden = true;
-    });
-    document.querySelector("#" + target).hidden = false;
-  });
-});
 <div id="syllabusScreen" hidden>
   <h1>Syllabus</h1>
   <p><label><input type="checkbox"> Chapter 1: Sample</label></p>
@@ -90,4 +19,23 @@ document.querySelectorAll("button").forEach(function (button) {
   </ul>
   <p><button data-go="lengthScreen">← Back</button></p>
 </div>
+
+<script>
+const lengthBack = document.querySelector("#lengthBack");
+
+document.querySelectorAll("button").forEach(function (button) {
+  button.addEventListener("click", function () {
+    const target = button.dataset.go;
+    if (!target) {
+      return;
+    }
+    if (target === "lengthScreen" && button.closest("div").id !== "syllabusScreen") {
+      lengthBack.dataset.go = button.closest("div").id;
+    }
+    document.querySelectorAll("div").forEach(function (screen) {
+      screen.hidden = true;
+    });
+    document.querySelector("#" + target).hidden = false;
+  });
+});
 </script>
