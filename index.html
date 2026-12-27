@@ -1,13 +1,26 @@
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<div id="helloScreen">
-  <h1>hello!</h1>
-  <p>welcome</p>
-  <button data-go="levelScreen">→</button>
+
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  .art { position: relative; width: 100%; max-width: 480px; margin: auto; aspect-ratio: 1080 / 2340; background-size: 100% 100%; }
+  #helloScreen { background-image: url("hello.jpg"); }
+  #levelScreen { background-image: url("level.jpg"); }
+  .art button { position: absolute; border: 0; padding: 0; cursor: pointer; }
+  .tap { inset: 0; width: 100%; background: transparent; color: #ecdcf5; font-size: 30px; }
+  .tap span { position: absolute; top: 52%; left: 0; right: 0; }
+  .art .pill { top: 38.6%; width: 23.2%; height: 3%; border: 1px solid #aa7db9; border-radius: 40px; background: #ecdcf5; color: #4a255a; font-size: 14px; }
+  .o { left: 25.2%; }
+  .a { left: 51.6%; }
+</style>
+
+<div id="helloScreen" class="art" aria-label="hello! welcome">
+  <button class="tap" data-go="levelScreen" aria-label="Next"><span>→</span></button>
 </div>
-<div id="levelScreen" hidden>
-  <h1>Choose your level</h1>
-  <button data-go="oScreen">O Levels</button>
-  <button data-go="aScreen">A Levels</button>
+
+<div id="levelScreen" class="art" aria-label="Choose your level" hidden>
+  <button class="pill o" data-go="oScreen">O Levels</button>
+  <button class="pill a" data-go="aScreen">A Levels</button>
 </div>
 
 <div id="oScreen" hidden>
@@ -91,12 +104,10 @@ document.querySelectorAll("button").forEach(function (button) {
     }
     const from = button.closest("div").id;
 
-    // remember the board
     if (target === "oSubjects" || target === "aSubjects") {
       board = button.textContent;
     }
 
-    // remember the subject and load its ticks
     if (target === "lengthScreen" && from !== "syllabusScreen") {
       lengthBack.dataset.go = from;
       course = board + "-" + button.textContent;
@@ -112,10 +123,9 @@ document.querySelectorAll("button").forEach(function (button) {
   });
 });
 
-// save ticks
 boxes.forEach(function (box, number) {
   box.addEventListener("change", function () {
     localStorage.setItem(course + "-" + number, box.checked ? "yes" : "no");
   });
 });
-</script>
+      </script>
