@@ -1,2 +1,25 @@
-<h1>My Study Notes</h1>
-<p>Coming soon!</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div id="gradeScreen">
+  <h1>Choose your grade</h1>
+  <button>Grade 9</button>
+  <button>Grade 10</button>
+</div>
+
+<div id="boardScreen" hidden>
+  <h1>Choose your board</h1>
+  <button>Board A</button>
+  <button>Board B</button>
+</div>
+
+<script>
+const gradeScreen = document.querySelector("#gradeScreen");
+const boardScreen = document.querySelector("#boardScreen");
+
+gradeScreen.addEventListener("click", function (event) {
+  if (event.target.tagName === "BUTTON") {
+    gradeScreen.hidden = true;
+    boardScreen.hidden = false;
+  }
+});
+</script>
