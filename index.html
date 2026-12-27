@@ -3,7 +3,7 @@
 
 <style>
   body { margin: 0; font-family: sans-serif; }
-  .art { position: relative; width: 100%; max-width: 480px; margin: auto; aspect-ratio: 1080 / 2340; background-size: 100% 100%; }
+  .art { --w: min(100vw, 480px); position: relative; width: var(--w); height: 100vh; height: 100dvh; min-height: calc(var(--w) * 1.55); margin: auto; overflow: hidden; background: #1c1235 top center / 100% auto no-repeat; }
   #helloScreen { background-image: url("hello.jpg"); }
   #levelScreen { background-image: url("level.jpg"); }
   #oScreen, #aScreen { background-image: url("3.jpg"); }
@@ -11,25 +11,26 @@
   #lengthScreen { background-image: url("5.jpg"); }
   .pill { border: 1px solid #aa7db9; border-radius: 40px; padding: 0; background: #ecdcf5; color: #4a255a; font-size: 14px; }
   .pill:disabled { opacity: 0.55; }
-  .art .o, .art .a, .art .next, .art .back { position: absolute; width: 23.2%; height: 3%; }
-  .o { top: 38.6%; left: 25.2%; }
-  .a { top: 38.6%; left: 51.6%; }
-  .next { top: 53%; left: 38.4%; }
-  .back { top: 75.5%; left: 15%; }
-  .art .next, .art .back { font-size: 18px; }
-  .pills { position: absolute; top: 39%; left: 12%; right: 12%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+  .art .o, .art .a, .art .next, .art .back { position: absolute; width: 23.2%; height: 27px; }
+  .o { top: calc(var(--w) * 0.84); left: 25.2%; }
+  .a { top: calc(var(--w) * 0.84); left: 51.6%; }
+  .next { top: calc(var(--w) * 1.15); left: 38.4%; }
+  .back { bottom: 24px; left: 15%; }
+  .art .next, .art .back { display: flex; align-items: center; justify-content: center; }
+  .pill svg { width: 36px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pills { position: absolute; top: calc(var(--w) * 0.84); left: 12%; right: 12%; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
   .pills .pill { width: 46%; height: 28px; }
   .list .pill { width: 75%; }
 </style>
 
 <div id="helloScreen" class="art">
-  <button class="pill next" data-go="levelScreen" aria-label="Next">→</button>
+  <button class="pill next" data-go="levelScreen" aria-label="Next"><svg viewBox="0 0 40 20"><path d="M8 10 H32 M25 4 L32 10 L25 16"/></svg></button>
 </div>
 
 <div id="levelScreen" class="art" hidden>
   <button class="pill o" data-go="oScreen">O Levels</button>
   <button class="pill a" data-go="aScreen">A Levels</button>
-  <button class="pill back" data-go="helloScreen" aria-label="Back">←</button>
+  <button class="pill back" data-go="helloScreen" aria-label="Back"><svg viewBox="0 0 40 20"><path d="M37 5 C32 1 20 5 18 11 C17 16 26 16 25 11 C24 6 14 8 4 14"/><path d="M5 7 L4 14 L11 16"/></svg></button>
 </div>
 
 <div id="oScreen" class="art" hidden>
@@ -39,7 +40,7 @@
     <button class="pill" disabled>Oxford (soon)</button>
     <button class="pill" disabled>Pearson Edexcel (soon)</button>
   </span>
-  <button class="pill back" data-go="levelScreen" aria-label="Back">←</button>
+  <button class="pill back" data-go="levelScreen" aria-label="Back"><svg viewBox="0 0 40 20"><path d="M37 5 C32 1 20 5 18 11 C17 16 26 16 25 11 C24 6 14 8 4 14"/><path d="M5 7 L4 14 L11 16"/></svg></button>
 </div>
 
 <div id="aScreen" class="art" hidden>
@@ -50,7 +51,7 @@
     <button class="pill" disabled>American Board (soon)</button>
     <button class="pill" disabled>Oxford (soon)</button>
   </span>
-  <button class="pill back" data-go="levelScreen" aria-label="Back">←</button>
+  <button class="pill back" data-go="levelScreen" aria-label="Back"><svg viewBox="0 0 40 20"><path d="M37 5 C32 1 20 5 18 11 C17 16 26 16 25 11 C24 6 14 8 4 14"/><path d="M5 7 L4 14 L11 16"/></svg></button>
 </div>
 
 <div id="oSubjects" class="art" hidden>
@@ -66,7 +67,7 @@
     <button class="pill" data-go="lengthScreen">Maths</button>
     <button class="pill" data-go="lengthScreen">Advanced Maths</button>
   </span>
-  <button class="pill back" data-go="oScreen" aria-label="Back">←</button>
+  <button class="pill back" data-go="oScreen" aria-label="Back"><svg viewBox="0 0 40 20"><path d="M37 5 C32 1 20 5 18 11 C17 16 26 16 25 11 C24 6 14 8 4 14"/><path d="M5 7 L4 14 L11 16"/></svg></button>
 </div>
 
 <div id="aSubjects" class="art" hidden>
@@ -78,7 +79,7 @@
     <button class="pill" data-go="lengthScreen">Maths</button>
     <button class="pill" data-go="lengthScreen">Physics</button>
   </span>
-  <button class="pill back" data-go="aScreen" aria-label="Back">←</button>
+  <button class="pill back" data-go="aScreen" aria-label="Back"><svg viewBox="0 0 40 20"><path d="M37 5 C32 1 20 5 18 11 C17 16 26 16 25 11 C24 6 14 8 4 14"/><path d="M5 7 L4 14 L11 16"/></svg></button>
 </div>
 
 <div id="lengthScreen" class="art" hidden>
@@ -86,7 +87,7 @@
     <button class="pill" data-go="syllabusScreen">Long notes</button>
     <button class="pill" data-go="syllabusScreen">Short notes</button>
   </span>
-  <button class="pill back" id="lengthBack" aria-label="Back">←</button>
+  <button class="pill back" id="lengthBack" aria-label="Back"><svg viewBox="0 0 40 20"><path d="M37 5 C32 1 20 5 18 11 C17 16 26 16 25 11 C24 6 14 8 4 14"/><path d="M5 7 L4 14 L11 16"/></svg></button>
 </div>
 
 <div id="syllabusScreen" hidden>
