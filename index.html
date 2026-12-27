@@ -2,49 +2,44 @@
 
 <div id="levelScreen">
   <h1>Choose your level</h1>
-  <button id="oBtn">O Levels</button>
-  <button id="aBtn">A Levels</button>
+  <button data-go="oScreen">O Levels</button>
+  <button data-go="aScreen">A Levels</button>
 </div>
 
-<p><button class="back">← Back</button></p>
 <div id="oScreen" hidden>
   <h1>Choose your board</h1>
   <button>GCSE</button>
   <button>IGCSE</button>
   <button disabled>Oxford (coming soon)</button>
   <button disabled>Pearson Edexcel (coming soon)</button>
+  <p><button data-go="levelScreen">← Back</button></p>
 </div>
 
-<p><button class="back">← Back</button></p>
 <div id="aScreen" hidden>
   <h1>Choose your board</h1>
-  <button>CAIE</button>
+  <button data-go="subjectScreen">CAIE</button>
   <button disabled>IBDP (coming soon)</button>
   <button disabled>Pearson Edexcel (coming soon)</button>
   <button disabled>American Board (coming soon)</button>
   <button disabled>Oxford (coming soon)</button>
+  <p><button data-go="levelScreen">← Back</button></p>
+</div>
+
+<div id="subjectScreen" hidden>
+  <h1>Choose your subject</h1>
+  <button>Accounting</button>
+  <button>Physics</button>
+  <button>Business</button>
+  <p><button data-go="aScreen">← Back</button></p>
 </div>
 
 <script>
-const levelScreen = document.querySelector("#levelScreen");
-const oScreen = document.querySelector("#oScreen");
-const aScreen = document.querySelector("#aScreen");
-
-document.querySelector("#oBtn").addEventListener("click", function () {
-  levelScreen.hidden = true;
-  oScreen.hidden = false;
-});
-
-document.querySelector("#aBtn").addEventListener("click", function () {
-  levelScreen.hidden = true;
-  aScreen.hidden = false;
-});
-document.querySelectorAll(".back").forEach(function (button) {
+document.querySelectorAll("[data-go]").forEach(function (button) {
   button.addEventListener("click", function () {
-    oScreen.hidden = true;
-    aScreen.hidden = true;
-    levelScreen.hidden = false;
+    document.querySelectorAll("div").forEach(function (screen) {
+      screen.hidden = true;
+    });
+    document.querySelector("#" + button.dataset.go).hidden = false;
   });
 });
 </script>
-
