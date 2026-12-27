@@ -1,25 +1,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<div id="gradeScreen">
-  <h1>Choose your grade</h1>
-  <button>Grade 9</button>
-  <button>Grade 10</button>
+<div id="levelScreen">
+  <h1>Choose your level</h1>
+  <button id="oBtn">O Levels</button>
+  <button id="aBtn">A Levels</button>
 </div>
 
-<div id="boardScreen" hidden>
+<div id="oScreen" hidden>
   <h1>Choose your board</h1>
-  <button>Board A</button>
-  <button>Board B</button>
+  <button>GCSE</button>
+  <button>IGCSE</button>
+  <button>Oxford</button>
+  <button>Pearson Edexcel</button>
+</div>
+
+<div id="aScreen" hidden>
+  <h1>Choose your board</h1>
+  <button>CAIE</button>
+  <button>IBDP</button>
+  <button>Pearson Edexcel</button>
+  <button>American Board</button>
+  <button>Oxford</button>
 </div>
 
 <script>
-const gradeScreen = document.querySelector("#gradeScreen");
-const boardScreen = document.querySelector("#boardScreen");
+const levelScreen = document.querySelector("#levelScreen");
+const oScreen = document.querySelector("#oScreen");
+const aScreen = document.querySelector("#aScreen");
 
-gradeScreen.addEventListener("click", function (event) {
-  if (event.target.tagName === "BUTTON") {
-    gradeScreen.hidden = true;
-    boardScreen.hidden = false;
-  }
+document.querySelector("#oBtn").addEventListener("click", function () {
+  levelScreen.hidden = true;
+  oScreen.hidden = false;
+});
+
+document.querySelector("#aBtn").addEventListener("click", function () {
+  levelScreen.hidden = true;
+  aScreen.hidden = false;
 });
 </script>
