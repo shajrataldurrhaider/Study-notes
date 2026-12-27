@@ -6,6 +6,7 @@
   <button id="aBtn">A Levels</button>
 </div>
 
+<p><button class="back">← Back</button></p>
 <div id="oScreen" hidden>
   <h1>Choose your board</h1>
   <button>GCSE</button>
@@ -14,6 +15,7 @@
   <button disabled>Pearson Edexcel (coming soon)</button>
 </div>
 
+<p><button class="back">← Back</button></p>
 <div id="aScreen" hidden>
   <h1>Choose your board</h1>
   <button>CAIE</button>
@@ -37,4 +39,12 @@ document.querySelector("#aBtn").addEventListener("click", function () {
   levelScreen.hidden = true;
   aScreen.hidden = false;
 });
+document.querySelectorAll(".back").forEach(function (button) {
+  button.addEventListener("click", function () {
+    oScreen.hidden = true;
+    aScreen.hidden = true;
+    levelScreen.hidden = false;
+  });
+});
 </script>
+
