@@ -27,9 +27,9 @@
 
 <div id="subjectScreen" hidden>
   <h1>Choose your subject</h1>
-  <button>Accounting</button>
-  <button>Physics</button>
-  <button>Business</button>
+<button data-go="lengthScreen">Accounting</button>
+<button data-go="lengthScreen">Physics</button>
+<button data-go="lengthScreen">Business</button>
   <p><button data-go="aScreen">← Back</button></p>
 </div>
 
@@ -42,4 +42,10 @@ document.querySelectorAll("[data-go]").forEach(function (button) {
     document.querySelector("#" + button.dataset.go).hidden = false;
   });
 });
+  <div id="lengthScreen" hidden>
+  <h1>Choose your notes</h1>
+  <button>Long notes</button>
+  <button>Short notes</button>
+  <p><button data-go="subjectScreen">← Back</button></p>
+</div>
 </script>
